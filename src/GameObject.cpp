@@ -1,6 +1,6 @@
 #include "GameObject.h"
 
-GameObject::GameObject(): isDead(false) {
+GameObject::GameObject(): isDead(false), started(false) {
 }
 
 GameObject::~GameObject(){
@@ -41,4 +41,11 @@ void GameObject::RemoveComponent(Component* cpt) {
             return;
         }
     }
+}
+
+void GameObject::Start(){
+    for (int i = 0; i < components.size() - 1; i++){
+    components[i]->Start(); // Start é uma funcao virtual
+    }
+    started = true;
 }

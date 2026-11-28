@@ -7,7 +7,9 @@
 #include "InputManager.h"
 #include "Camera.h"
 
-State::State(){
+#include <memory>
+
+State::State(): started(false){
     quitRequested = false;
     GameObject* go_bg = new GameObject();
     SpriteRenderer* sr_bg = new SpriteRenderer(*go_bg, "./assets/img/bg-preto.png");
@@ -96,7 +98,29 @@ bool State::QuitRequested(){
     return quitRequested;
 }
 
-void State::AddObject(GameObject* go){
-    objectArray.emplace_back(go);
+std::weak_ptr< GameObject > State::AddObject(GameObject* go){
+    std::shared_ptr<GameObject> go_ptr(go);;
+    objectArray.push_back(go_ptr);
+    if (started){
+        go->Start();
+    }
+    return std::weak_ptr<GameObject>(go_ptr);
+}
+
+void State::Start(){
+    LoadAssets();
+    for (int i = 0; i<objectArray.size()-1 ; i++){
+        objectArray[i].get()->Start();
+    }
+    started = true;
+}
+
+std::weak_ptr< GameObject > State::GetObjectPtr(GameObject* go){
+    std::shared_ptr<GameObject> go_ptr(go);;
+        for (int i = 0; i<objectArray.size()-1 ; i++){
+        if (go == objectArray[i].get()){
+            return std::weak_ptr<GameObject>(go_ptr);
+        }
+        return std::weak_ptr<GameObject>();
 }
 

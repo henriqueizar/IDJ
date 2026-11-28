@@ -63,6 +63,7 @@ Game& Game::GetInstance(){
 
 void Game::Run(){
     frameStart = SDL_GetTicks();
+    GetState().Start();
     while (!GetState().QuitRequested()){
         CalculateDeltaTime();
         InputManager::GetInstance().Update();

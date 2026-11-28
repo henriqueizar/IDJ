@@ -20,6 +20,8 @@ class GameObject{
         template <typename T>
         T* GetComponent();
         Rect box;
+        void Start();
+        bool started;
     private:
         std::vector <Component*> components;
         bool isDead;
