@@ -68,6 +68,9 @@ void Game::Run(){
         CalculateDeltaTime();
         InputManager::GetInstance().Update();
         GetState().Update(dt);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+        GetState().Render();
         GetState().Render();
 
 /*#ifdef DEBUG
