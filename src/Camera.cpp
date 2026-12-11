@@ -18,9 +18,9 @@ void Camera::Unfollow(){
 void Camera::Update(float dt){
     Vec2 direction = Vec2(0,0);
     if (focus != nullptr){
-        pos.x = (focus->box.x) - (Game::LOGICAL_WIDTH)/2;
-        pos.y = (focus->box.y) - (Game::LOGICAL_HEIGHT)/2;
-    } else{
+        pos.x = focus->box.x + focus->box.w/2 - Game::LOGICAL_WIDTH/2;
+        pos.y = focus->box.y + focus->box.h/2 - Game::LOGICAL_HEIGHT/2;
+    } else {
         if (InputManager::GetInstance().IsKeyDown(LEFT_ARROW_KEY)){
             direction = direction.operator+(Vec2(-1,0));
         } 
@@ -36,21 +36,18 @@ void Camera::Update(float dt){
         
         speedVector = direction*CAM_SPEED_PX_PER_SEC;
         pos = pos.operator+(speedVector);
-        if (pos.x <= 0){
-            pos.x = 0;
-        }
-        if (pos.x >= worldSize.x - Game::LOGICAL_WIDTH){
-            pos.x = worldSize.x - Game::LOGICAL_WIDTH;
-        }
-        if (pos.y <= 0){
-            pos.y = 0;
-        }
-        if (pos.y >= worldSize.y - Game::LOGICAL_HEIGHT){
-            pos.y = worldSize.y - Game::LOGICAL_HEIGHT;
-        }
     }
+        if (pos.x < 0) pos.x = 0;
+        if (pos.x > worldSize.x - Game::LOGICAL_WIDTH)  pos.x = worldSize.x - Game::LOGICAL_WIDTH;
+        if (pos.y < 0) pos.y = 0;
+        if (pos.y > worldSize.y - Game::LOGICAL_HEIGHT) pos.y = worldSize.y - Game::LOGICAL_HEIGHT;
+    
 }
 
 void Camera::SetWorldSize(int w, int h){
     worldSize = Vec2(w,h);
+}
+
+Vec2 Camera::GetWorldSize(){
+    return worldSize;
 }
