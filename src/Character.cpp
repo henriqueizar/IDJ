@@ -21,7 +21,7 @@ Character::Character(GameObject& associated, std::string sprite) : Component(ass
     anim->AddAnimation("idle",Animation(0,4,3, true));
     anim->AddAnimation("walking",Animation(5,18,2, true));
     anim->AddAnimation("walking_left",Animation(5,18,2, true, SDL_FLIP_HORIZONTAL));
-    anim->AddAnimation("dead",Animation(26,48,2, false));
+    anim->AddAnimation("dead",Animation(26,47,2, false));
     associated.AddComponent(anim);
     anim->SetAnimation("idle");
 }
