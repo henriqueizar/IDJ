@@ -3,7 +3,7 @@
 
 #include "SpriteRenderer.h"
 
-Animator::Animator(GameObject& associated) : Component(associated), frameEnd(0), frameStart(0), frameTime(0), timeElapsed(0), finished(false){
+Animator::Animator(GameObject& associated) : Component(associated), frameEnd(0), frameStart(0), frameTime(0), timeElapsed(0), finished(false), current(""), flip(SDL_FLIP_NONE){
 
 }
 
@@ -20,11 +20,12 @@ void Animator::Update(float dt){
                 if(loop){ //loop
                     currentFrame = frameStart;
                 } else{
+                    currentFrame = frameEnd;   // hold last frame
                     finished = true;
                 }
             }
             SpriteRenderer* sr = associated.GetComponent<SpriteRenderer>();
-            sr->SetFrame(currentFrame);
+            sr->SetFrame(currentFrame, flip);
         }
     }
 }
@@ -34,20 +35,21 @@ void Animator::Render(){
 }
 
 void Animator::SetAnimation(std::string name){
-    finished = false;
+    if (name == current) return;
     auto it = animations.find(name);
-
     if (it != animations.end()){
+        current = name;
+        finished = false;
         frameStart = it->second.frameStart;
         frameEnd = it->second.frameEnd;
         frameTime = it->second.frameTime;
         currentFrame = frameStart;
         loop = it->second.loop;
+        flip = it->second.flip;
         timeElapsed = 0;
         SpriteRenderer* sr = associated.GetComponent<SpriteRenderer>();
-        sr->SetFrame(currentFrame);
+        sr->SetFrame(currentFrame, flip);
     }
-
 }
 
 void Animator::AddAnimation(std::string name, Animation anim){

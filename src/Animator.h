@@ -24,6 +24,8 @@ class Animator : public Component{
         float timeElapsed;
         bool loop;
         bool finished;
+        std::string current;
+        SDL_RendererFlip flip;
 };
 
 

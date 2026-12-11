@@ -16,10 +16,12 @@ class GameObject{
         void AddComponent(Component* cpt);
         void RemoveComponent(Component* cpt);
 
-
+        Rect box;
+        double angleDeg;   // add below box
         template <typename T>
         T* GetComponent();
-        Rect box;
+        void Start();
+        bool started;
     private:
         std::vector <Component*> components;
         bool isDead;

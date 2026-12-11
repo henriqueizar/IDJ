@@ -6,8 +6,12 @@
 #include "TileMap.h"
 #include "InputManager.h"
 #include "Camera.h"
+#include "Character.h"
+#include "PlayerController.h"
 
-State::State(){
+#include <memory>
+
+State::State(): started(false){
     quitRequested = false;
     GameObject* go_bg = new GameObject();
     SpriteRenderer* sr_bg = new SpriteRenderer(*go_bg, "./assets/img/bg-preto.png");
@@ -47,6 +51,15 @@ State::State(){
     //AddObject(go_bixo2);
     Camera::SetWorldSize(ts->GetTileWidth()*tm->GetWidth(),ts->GetTileHeight()*tm->GetHeight());
     //sr_bg->SetCameraFollower();
+
+    //Character:
+    GameObject* go_char = new GameObject();
+    go_char->AddComponent(new Character(*go_char, "./assets/img/bixo-Sheet.png"));
+    go_char->AddComponent(new PlayerController(*go_char));
+    go_char->box.x = ts->GetTileWidth()*tm->GetWidth()/2.0f - go_char->box.w/2;
+    go_char->box.y = ts->GetTileHeight()*tm->GetHeight()/2.0f - go_char->box.h/2;
+    Camera::Follow(go_char);
+    AddObject(go_char);
 }
 
 State::~State(){
@@ -96,7 +109,29 @@ bool State::QuitRequested(){
     return quitRequested;
 }
 
-void State::AddObject(GameObject* go){
-    objectArray.emplace_back(go);
+std::weak_ptr< GameObject > State::AddObject(GameObject* go){
+    std::shared_ptr<GameObject> go_ptr(go);;
+    objectArray.push_back(go_ptr);
+    if (started){
+        go->Start();
+    }
+    return std::weak_ptr<GameObject>(go_ptr);
+}
+
+void State::Start(){
+    LoadAssets();
+    for (size_t i = 0; i < objectArray.size(); i++){
+        objectArray[i]->Start();
+    }
+    started = true;
+}
+
+std::weak_ptr< GameObject > State::GetObjectPtr(GameObject* go){
+    for (size_t i = 0; i < objectArray.size(); i++){
+        if (objectArray[i].get() == go){
+            return std::weak_ptr<GameObject>(objectArray[i]);
+        }
+    }
+    return std::weak_ptr<GameObject>();
 }
 

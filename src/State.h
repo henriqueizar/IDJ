@@ -16,16 +16,18 @@ class State{
         void LoadAssets();
         void Update(float dt);
         void Render();
-        void AddObject(GameObject* go);
+        std::weak_ptr< GameObject > AddObject(GameObject* go);
+        void Start();
+        std::weak_ptr< GameObject > GetObjectPtr(GameObject* go);
 
     private:
         /*GameObject* bg;
         GameObject* bixo;*/
         Music music;
         bool quitRequested;
-        std::vector<std::unique_ptr<GameObject>> objectArray;
         GameObject tileMap;
-        
+        bool started;
+        std::vector< std::shared_ptr< GameObject > > objectArray;
 };
 
 #endif
