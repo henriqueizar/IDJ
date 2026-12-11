@@ -34,6 +34,7 @@ class Character : public Component{
         float linearSpeed;
         int hp;
         Timer deathTimer;
+        Timer damageTimer;   // debug: 10 de dano a cada segundo, morre em 10 seg
 
 
 };

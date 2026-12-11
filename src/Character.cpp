@@ -63,6 +63,11 @@ void Character::Update(float dt){
 
     Animator* anim = associated.GetComponent<Animator>();
     if (hp > 0) {
+        damageTimer.Update(dt);
+        if (damageTimer.Get() >= 1){
+            hp -= 10;
+            damageTimer.Restart();
+        }
         associated.box.x += speed.x * dt;
         associated.box.y += speed.y * dt;
         Vec2 world = Camera::GetWorldSize();
