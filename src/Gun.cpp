@@ -15,15 +15,15 @@ const float SHOT_TIME = 0.2f, RELOAD_TIME = 0.6f, READY_TIME = 0.2f;
 Gun::Gun(GameObject& associated, std::weak_ptr<GameObject> character)
     : Component(associated), shotSound("./assets/audio/Range.wav"), reloadSound("./assets/audio/PumpAction.wav"),
       cooldownState(0), cdTimer(), character(character), angle(0) {
-    associated.AddComponent(new SpriteRenderer(associated, "./assets/img/Gun.png", GUN_FRAMES_W, GUN_FRAMES_H));
+    SpriteRenderer* sr = new SpriteRenderer(associated, "./assets/img/Gun.png", GUN_FRAMES_W, GUN_FRAMES_H);
+    associated.AddComponent(sr);
+    sr->SetScale(2, 2);
+
     Animator* anim = new Animator(associated);
     anim->AddAnimation("idle", Animation(0, 0, 0, true));
     anim->AddAnimation("reloading", Animation(1, 3, 4, true));
     associated.AddComponent(anim);
     anim->SetAnimation("idle");
-    SpriteRenderer* sr = new SpriteRenderer(associated, "./assets/img/Gun.png", GUN_FRAMES_W, GUN_FRAMES_H);
-    associated.AddComponent(sr);
-    sr->SetScale(1.5, 1.5);
 }
 
 void Gun::Update(float dt){
