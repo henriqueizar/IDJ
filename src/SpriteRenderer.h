@@ -14,8 +14,9 @@ class SpriteRenderer : public Component{
         void SetFrameCount(int frameCountW,int frameCountH);
         void Update(float dt);
         void Render();
-        void SetFrame(int frame);
         void SetCameraFollower();
+        void SetFrame(int frame, SDL_RendererFlip flip = SDL_FLIP_NONE);
+        void SetScale(float scaleX, float scaleY);
     private:
         Sprite sprite;
 
