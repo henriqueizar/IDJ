@@ -27,7 +27,10 @@ Character::Character(GameObject& associated, std::string sprite) : Component(ass
 }
 
 Character::~Character(){
-    if (player == this) player = nullptr;
+    if (player == this){
+        player = nullptr;
+        Camera::Unfollow();
+    }
 }
 
 void Character::Start(){
