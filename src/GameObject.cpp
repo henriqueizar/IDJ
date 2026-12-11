@@ -1,6 +1,6 @@
 #include "GameObject.h"
 
-GameObject::GameObject(): isDead(false), started(false) {
+GameObject::GameObject(): angleDeg(0), started(false), isDead(false) {
 }
 
 GameObject::~GameObject(){
@@ -32,6 +32,7 @@ void GameObject::RequestDelete() {
 
 void GameObject::AddComponent(Component* cpt) {
     components.push_back(cpt);
+    if (started) cpt->Start();
 }
 
 void GameObject::RemoveComponent(Component* cpt) {
@@ -44,7 +45,7 @@ void GameObject::RemoveComponent(Component* cpt) {
 }
 
 void GameObject::Start(){
-    for (int i = 0; i < components.size() - 1; i++){
+    for (int i = 0; i < components.size(); i++){
     components[i]->Start(); // Start é uma funcao virtual
     }
     started = true;
