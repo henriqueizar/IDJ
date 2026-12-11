@@ -6,12 +6,12 @@
 #include "Resources.h"
 #include "Camera.h"
 
-Sprite::Sprite() : texture(nullptr), frameCountW(1), frameCountH(1), cameraFollower(false){
+Sprite::Sprite() : texture(nullptr), frameCountW(1), frameCountH(1), cameraFollower(false), flip(SDL_FLIP_NONE), scale(1, 1){
     Sprite::texture = nullptr;
 }
 
 Sprite::Sprite(std::string file, int frameCountW, int frameCountH)
-    : texture(nullptr), frameCountW(frameCountW), frameCountH(frameCountH), cameraFollower(false) {
+    : texture(nullptr), frameCountW(frameCountW), frameCountH(frameCountH), cameraFollower(false), flip(SDL_FLIP_NONE), scale(1, 1) {
     Sprite::Open(file);
 
 }
@@ -42,7 +42,7 @@ void Sprite::SetClip(int x, int y, int w, int h){
     clipRect.h = h;
 }
 
-void Sprite::Render(int x, int y, int w, int h){
+void Sprite::Render(int x, int y, int w, int h, float angle){
     SDL_Renderer* renderer = Game::GetInstance().GetRenderer();
     SDL_Rect dstrect;
     if (this->cameraFollower == false){
@@ -54,18 +54,13 @@ void Sprite::Render(int x, int y, int w, int h){
     }
     dstrect.w = w;
     dstrect.h = h;
-    SDL_RenderCopy(renderer, texture, &clipRect, &dstrect);
     //Sprite::Render, subtraia a posição da câmera de
 // dstRect, e teste se tudo se move corretamente.
+    SDL_RenderCopyEx(renderer, texture, &clipRect, &dstrect, angle, nullptr, flip);
 }
 
-int Sprite::GetWidth(){
-    return width/frameCountW;
-}
-
-int Sprite::GetHeight(){
-    return height/frameCountH;
-}
+int Sprite::GetWidth(){  return width/frameCountW * scale.x; }
+int Sprite::GetHeight(){ return height/frameCountH * scale.y; }
 
 bool Sprite::IsOpen(){
     return texture != nullptr;
@@ -88,3 +83,10 @@ void Sprite::SetFrameCount(int frameCountW, int frameCountH){
     this->frameCountH = frameCountH;
 }
 
+void Sprite::SetScale(float scaleX, float scaleY){
+    if (scaleX != 0) scale.x = scaleX;
+    if (scaleY != 0) scale.y = scaleY;
+}
+
+Vec2 Sprite::GetScale(){ return scale; }
+void Sprite::SetFlip(SDL_RendererFlip flip){ this->flip = flip; }
