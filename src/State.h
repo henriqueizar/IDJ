@@ -25,7 +25,6 @@ class State{
         GameObject* bixo;*/
         Music music;
         bool quitRequested;
-        std::vector<std::unique_ptr<GameObject>> objectArray;
         GameObject tileMap;
         bool started;
         std::vector< std::shared_ptr< GameObject > > objectArray;
